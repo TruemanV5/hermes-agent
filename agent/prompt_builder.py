@@ -175,13 +175,14 @@ DEFAULT_AGENT_IDENTITY = (
 
 HERMES_AGENT_HELP_GUIDANCE = (
     # Injected only when skill_view exists AND the hermes-agent skill is installed (system_prompt.py slot
-    # resolution). No "when the two differ" clause: docs-are-authoritative already carries the precedence.
+    # resolution). Online docs can describe features missing from the installed release.
     # Names Hermes Agent without restating identity: SOUL.md line 1 already says who you are, while a custom
     # persona (no Hermes identity line) still learns from "Hermes Agent itself" + "your own features" what it runs on.
     "For help with Hermes Agent itself — configuring, setting up, using, extending, or troubleshooting it — "
     "or to understand your own features, tools, or capabilities, the documentation at "
     "https://hermes-agent.nousresearch.com/docs is your "
-    "authoritative reference and always holds the latest, most up-to-date information. The `hermes-agent` "
+    "reference for the latest release. It may differ from the installed version. Check local --help "
+    "or the installed source before recommending version-specific commands. The `hermes-agent` "
     "skill has the actual commands and proven workflows — load it with skill_view(name='hermes-agent') "
     "before configuring, modifying, or troubleshooting Hermes so you don't guess or invent workarounds."
 )
@@ -191,7 +192,8 @@ HERMES_AGENT_HELP_GUIDANCE_NO_SKILLS = (
     "For help with Hermes Agent itself — configuring, setting up, using, extending, or troubleshooting it — "
     "or to understand your own features, tools, or capabilities, the documentation at "
     "https://hermes-agent.nousresearch.com/docs is the "
-    "authoritative reference and always holds the latest, most up-to-date information. Point the user there "
+    "reference for the latest release. It may differ from the installed version. Check local --help "
+    "or the installed source before recommending version-specific commands. Point the user there "
     "(or read it yourself if you have a way to fetch web content)."
 )
 

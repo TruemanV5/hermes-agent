@@ -10,6 +10,8 @@ from types import SimpleNamespace
 import pytest
 
 from agent.prompt_builder import (
+    HERMES_AGENT_HELP_GUIDANCE,
+    HERMES_AGENT_HELP_GUIDANCE_NO_SKILLS,
     _scan_context_content,
     _truncate_content,
     _parse_skill_file,
@@ -53,6 +55,14 @@ def _drain_truncation_warnings():
 # =========================================================================
 # Context injection scanning
 # =========================================================================
+
+
+def test_help_guidance_accounts_for_version_skew():
+    for guidance in (HERMES_AGENT_HELP_GUIDANCE, HERMES_AGENT_HELP_GUIDANCE_NO_SKILLS):
+        assert "installed version" in guidance
+        assert "--help" in guidance
+    assert "skill_view" in HERMES_AGENT_HELP_GUIDANCE
+    assert "skill_view" not in HERMES_AGENT_HELP_GUIDANCE_NO_SKILLS
 
 
 class TestScanContextContent:
